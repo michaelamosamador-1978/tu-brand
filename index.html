@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tÚ — Envases que solo serán tuyos</title>
+  <meta name="description" content="Recipientes de vidrio personalizados para cada momento. Tú decides el contenido, nosotros nos ocupamos del resto. Material 100% reciclable, diseños únicos, para ti y tu marca." />
+  <meta property="og:title" content="tÚ — Envases que solo serán tuyos" />
+  <meta property="og:description" content="No es solo un envase, es la experiencia que dejas." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:    #F0E6D3;
+      --cream-lt: #F8F2E8;
+      --black:    #1A1A18;
+      --gold:     #B8892A;
+      --gold-lt:  #C9A44A;
+      --green:    #2F4A2B;
+      --green-lt: #3D6038;
+      --muted:    #6B6558;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== UTILITY ===== */
+    .serif { font-family: var(--serif); }
+    .gold  { color: var(--gold); }
+    .green { color: var(--green); }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(240, 230, 211, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184, 137, 42, 0.2);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta {
+      background: var(--green) !important;
+      color: var(--cream) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2rem;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.1em;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--green-lt) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 1.5px; background: var(--black); transition: all 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(47, 74, 43, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(184, 137, 42, 0.06) 0%, transparent 50%),
+        var(--cream);
+    }
+    .hero-leaf {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.25;
+    }
+    .hero-leaf-1 {
+      top: -4rem; right: -2rem;
+      width: 340px;
+      filter: hue-rotate(0deg) saturate(0.6);
+    }
+    .hero-leaf-2 {
+      bottom: 2rem; left: -3rem;
+      width: 220px;
+      transform: rotate(180deg);
+      opacity: 0.15;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+      padding: 6rem 2rem 4rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero-text {}
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .hero-mark {
+      font-family: var(--serif);
+      font-size: clamp(6rem, 14vw, 11rem);
+      font-weight: 600;
+      line-height: 0.85;
+      color: var(--black);
+      letter-spacing: -0.03em;
+      position: relative;
+    }
+    .hero-mark sup {
+      font-size: 0.28em;
+      color: var(--gold);
+      vertical-align: top;
+      margin-top: 0.18em;
+      letter-spacing: 0.05em;
+    }
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.35;
+      margin-top: 1.5rem;
+      color: var(--black);
+    }
+    .hero-tagline em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 1.2rem;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2rem;
+      padding: 0.75rem 1.8rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: var(--black);
+      color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--green); }
+    .btn-secondary {
+      border: 1px solid rgba(26,26,24,0.25);
+      color: var(--black);
+      background: transparent;
+    }
+    .btn-secondary:hover { border-color: var(--black); background: rgba(26,26,24,0.05); }
+    .btn-wa {
+      background: #25D366;
+      color: white;
+    }
+    .btn-wa:hover { background: #1ebe5d; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .glass-hero {
+      position: relative;
+      width: 240px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    .glass-svg { width: 100%; }
+    .hero-badges {
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .hero-badge {
+      background: var(--cream-lt);
+      border: 1px solid rgba(184,137,42,0.2);
+      border-radius: 1rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      animation: fadein-badge 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero-badge:nth-child(1) { animation-delay: 0.8s; }
+    .hero-badge:nth-child(2) { animation-delay: 1.0s; }
+    .hero-badge:nth-child(3) { animation-delay: 1.2s; }
+    @keyframes fadein-badge {
+      from { opacity: 0; transform: translateX(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      z-index: 2;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-anim 2s ease-in-out infinite;
+    }
+    @keyframes scroll-anim {
+      0%,100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.3); opacity: 0.4; }
+    }
+
+    /* ===== MANIFIESTO SECTION ===== */
+    .manifiesto {
+      background: var(--black);
+      color: var(--cream);
+      padding: 7rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .manifiesto::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(47,74,43,0.3) 0%, transparent 70%);
+    }
+    .manifiesto-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .manifiesto-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+    }
+    .manifiesto-headline {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--cream);
+    }
+    .manifiesto-headline em { font-style: italic; color: var(--gold); }
+    .pillars {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .pillar {
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      border-top: 1px solid rgba(184,137,42,0.3);
+      padding-top: 1.5rem;
+    }
+    .pillar-icon {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pillar-icon svg { width: 28px; height: 28px; stroke: var(--gold); }
+    .pillar-label {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .pillar-desc {
+      font-size: 0.82rem; line-height: 1.6; color: rgba(240,230,211,0.65);
+      text-align: center;
+    }
+
+    /* ===== PARA TI SECTION ===== */
+    .para-ti {
+      padding: 7rem 2rem;
+      background: var(--cream-lt);
+    }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem; font-weight: 500;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500; line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--green); }
+    .para-ti-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; max-width: 900px; margin: 0 auto;
+    }
+    .uso-card {
+      background: var(--cream);
+      border: 1px solid rgba(184,137,42,0.15);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .uso-card:hover {
+      border-color: rgba(184,137,42,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(47,74,43,0.08);
+    }
+    .uso-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(47,74,43,0.07);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .uso-icon svg { width: 22px; height: 22px; stroke: var(--green); }
+    .uso-title {
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 600; margin-bottom: 0.4rem;
+    }
+    .uso-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== SIZES SECTION ===== */
+    .sizes {
+      padding: 7rem 2rem;
+      background: var(--cream);
+    }
+    .sizes-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; max-width: 900px; margin: 3rem auto 0;
+    }
+    .size-card {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      border: 1px solid rgba(26,26,24,0.08);
+      border-radius: 2rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .size-card.featured {
+      background: var(--green);
+      color: var(--cream);
+      border-color: var(--green);
+    }
+    .size-card.featured .size-label,
+    .size-card.featured .size-vol { color: rgba(240,230,211,0.6); }
+    .size-card.featured .size-name { color: var(--cream); }
+    .size-card:hover:not(.featured) {
+      border-color: rgba(184,137,42,0.3);
+      box-shadow: 0 16px 48px rgba(47,74,43,0.06);
+    }
+    .size-popular {
+      position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: white;
+      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.25rem 1rem; border-radius: 2rem;
+    }
+    .size-visual {
+      margin: 0 auto 1.5rem;
+      display: flex; justify-content: center; align-items: flex-end;
+    }
+    .size-name {
+      font-family: var(--serif);
+      font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .size-vol {
+      font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .size-label {
+      font-size: 0.72rem; color: var(--muted);
+      margin-top: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* ===== QUE PODEMOS CREAR ===== */
+    .crear {
+      padding: 7rem 2rem;
+      background: var(--cream-lt);
+    }
+    .crear-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .crear-card {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 1.5rem;
+      background: var(--cream);
+      border: 1px solid rgba(184,137,42,0.12);
+      transition: all 0.3s;
+    }
+    .crear-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px rgba(184,137,42,0.1);
+    }
+    .crear-emoji {
+      font-size: 2rem; margin-bottom: 1rem; display: block;
+    }
+    .crear-name {
+      font-family: var(--serif);
+      font-size: 1.1rem; font-weight: 500;
+    }
+    .crear-desc {
+      font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.6;
+    }
+
+    /* ===== EMPRESAS SECTION ===== */
+    .empresas {
+      padding: 7rem 2rem;
+      background: var(--green);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .empresas::before {
+      content: 'tÚ';
+      position: absolute;
+      font-family: var(--serif);
+      font-size: 30rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.03);
+      right: -4rem; top: -6rem;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .empresas-inner {
+      position: relative; z-index: 1;
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .empresas-left .section-eyebrow { color: rgba(240,230,211,0.5); }
+    .empresas-left .section-title { color: var(--cream); }
+    .empresas-left .section-title em { color: var(--gold-lt); }
+    .empresas-desc {
+      font-size: 0.9rem; line-height: 1.75;
+      color: rgba(240,230,211,0.7);
+      margin-top: 1.5rem;
+    }
+    .empresas-actions { margin-top: 2.5rem; }
+    .empresas-right {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .empresa-item {
+      background: rgba(240,230,211,0.07);
+      border: 1px solid rgba(240,230,211,0.1);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: background 0.3s;
+    }
+    .empresa-item:hover { background: rgba(240,230,211,0.12); }
+    .empresa-item-icon {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(184,137,42,0.2);
+      border-radius: 50%; margin-bottom: 0.75rem;
+    }
+    .empresa-item-icon svg { width: 18px; height: 18px; stroke: var(--gold-lt); }
+    .empresa-item-name {
+      font-family: var(--serif);
+      font-size: 1rem; font-weight: 600;
+      color: var(--cream); margin-bottom: 0.3rem;
+    }
+    .empresa-item-desc {
+      font-size: 0.75rem; color: rgba(240,230,211,0.55); line-height: 1.5;
+    }
+
+    /* ===== PROCESO ===== */
+    .proceso {
+      padding: 7rem 2rem;
+      background: var(--cream);
+    }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; margin-top: 4rem;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem; left: 12%; right: 12%;
+      height: 1px;
+      background: rgba(184,137,42,0.3);
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      border: 1px solid rgba(184,137,42,0.4);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--gold);
+      background: var(--cream);
+      position: relative; z-index: 1;
+    }
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== TESTIMONIAL STRIP ===== */
+    .tagline-strip {
+      background: var(--gold);
+      color: var(--cream);
+      padding: 1.25rem 0;
+      overflow: hidden;
+    }
+    .strip-inner {
+      display: flex;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+    .strip-item {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-right: 4rem;
+      flex-shrink: 0;
+    }
+    .strip-dot {
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: rgba(240,230,211,0.5);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4rem;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== CONTACTO ===== */
+    .contacto {
+      padding: 7rem 2rem;
+      background: var(--cream-lt);
+      text-align: center;
+    }
+    .contacto-headline {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+    .contacto-headline em { font-style: italic; color: var(--gold); }
+    .contacto-sub {
+      font-size: 0.9rem; color: var(--muted); max-width: 420px; margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .contacto-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .contacto-info {
+      margin-top: 3rem;
+      display: flex; justify-content: center; gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .info-item { font-size: 0.8rem; color: var(--muted); }
+    .info-item strong { display: block; font-weight: 500; color: var(--black); margin-bottom: 0.2rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--black);
+      color: rgba(240,230,211,0.5);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 2.5rem; font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(184,137,42,0.6); margin-bottom: 1.5rem;
+    }
+    footer hr { border: none; border-top: 1px solid rgba(240,230,211,0.08); margin: 1.5rem 0; }
+    .footer-copy { font-size: 0.75rem; }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      z-index: 200;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+    }
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+      .hero-sub { margin: 0 auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-badges { display: none; }
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .para-ti-grid { grid-template-columns: 1fr; }
+      .sizes-grid { grid-template-columns: 1fr; max-width: 320px; }
+      .crear-grid { grid-template-columns: repeat(2, 1fr); }
+      .empresas-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .steps::before { display: none; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 520px) {
+      .pillars { grid-template-columns: 1fr 1fr; }
+      .crear-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .contacto-info { gap: 1.5rem; }
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--cream-lt);
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--serif);
+      font-size: 2rem; font-weight: 500;
+      color: var(--black);
+    }
+    .mobile-nav-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 2rem; cursor: pointer; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">t<span>Ú</span></div>
+    <div class="nav-links">
+      <a href="#para-ti">Para ti</a>
+      <a href="#tamanios">Tamaños</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#proceso">Proceso</a>
+      <a href="https://wa.me/5215566216008" target="_blank" class="nav-cta">Cotizar</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-close" onclick="toggleMobileNav()">×</div>
+    <a href="#para-ti" onclick="toggleMobileNav()">Para ti</a>
+    <a href="#tamanios" onclick="toggleMobileNav()">Tamaños</a>
+    <a href="#empresas" onclick="toggleMobileNav()">Empresas</a>
+    <a href="#proceso" onclick="toggleMobileNav()">Proceso</a>
+    <a href="https://wa.me/5215566216008" target="_blank" class="btn btn-primary" onclick="toggleMobileNav()">Cotizar ahora</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Envases que solo serán tuyos</p>
+        <div class="hero-mark">t<sup>Ú</sup><br>U</div>
+        <h1 class="hero-tagline">
+          Recipientes de <em>momentos</em>,<br>experiencias que perduran.
+        </h1>
+        <p class="hero-sub">Tú decides el contenido y nosotros nos ocupamos del resto. Material 100% reciclable, diseños personalizados para cada ocasión.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5215566216008?text=Hola%2C%20quiero%20información%20sobre%20envases%20tÚ" target="_blank" class="btn btn-primary">Quiero el mío</a>
+          <a href="#para-ti" class="btn btn-secondary">Ver más</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Animated glass can SVG -->
+        <div class="glass-hero">
+          <svg viewBox="0 0 200 320" class="glass-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Can body -->
+            <defs>
+              <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:rgba(240,230,211,0.6)"/>
+                <stop offset="30%" style="stop-color:rgba(255,255,255,0.85)"/>
+                <stop offset="70%" style="stop-color:rgba(255,255,255,0.9)"/>
+                <stop offset="100%" style="stop-color:rgba(200,190,170,0.5)"/>
+              </linearGradient>
+              <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#9A9590"/>
+                <stop offset="50%" style="stop-color:#D0CAC0"/>
+                <stop offset="100%" style="stop-color:#9A9590"/>
+              </linearGradient>
+              <clipPath id="canClip">
+                <rect x="20" y="24" width="160" height="280" rx="12"/>
+              </clipPath>
+            </defs>
+            <!-- Lid -->
+            <ellipse cx="100" cy="24" rx="80" ry="14" fill="url(#lidGrad)"/>
+            <rect x="20" y="20" width="160" height="10" rx="5" fill="url(#lidGrad)"/>
+            <!-- Can body -->
+            <rect x="20" y="24" width="160" height="280" rx="12" fill="url(#glassGrad)" stroke="rgba(200,190,170,0.4)" stroke-width="1"/>
+            <!-- Glass shine highlight -->
+            <rect x="38" y="40" width="14" height="240" rx="7" fill="rgba(255,255,255,0.5)"/>
+            <!-- tÚ logotype on can -->
+            <text x="100" y="140" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" fill="#1A1A18" text-anchor="middle" opacity="0.7">tÚ</text>
+            <text x="100" y="210" font-family="Cormorant Garamond, Georgia, serif" font-size="90" font-weight="600" fill="#1A1A18" text-anchor="middle" opacity="0.12">U</text>
+            <!-- Bottom ellipse -->
+            <ellipse cx="100" cy="300" rx="80" ry="8" fill="rgba(200,190,170,0.4)"/>
+          </svg>
+        </div>
+        <!-- Badges -->
+        <div class="hero-badges">
+          <div class="hero-badge">♻ 100% Reciclable</div>
+          <div class="hero-badge">✦ Diseño único</div>
+          <div class="hero-badge">★ Te recordarán</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Descubrir</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="tagline-strip" aria-hidden="true">
+    <div class="strip-inner">
+      <!-- duplicated for seamless loop -->
+      <span class="strip-item">Experiencias que se ven</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Experiencias que se sienten</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Experiencias que se recuerdan</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Tú imaginas, nosotros lo hacemos realidad</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Cada momento tiene su tÚ</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Experiencias que se ven</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Experiencias que se sienten</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Experiencias que se recuerdan</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Tú imaginas, nosotros lo hacemos realidad</span>
+      <span class="strip-dot"></span>
+      <span class="strip-item">Cada momento tiene su tÚ</span>
+      <span class="strip-dot"></span>
+    </div>
+  </div>
+
+  <!-- MANIFIESTO -->
+  <section class="manifiesto">
+    <div class="manifiesto-inner">
+      <p class="manifiesto-eyebrow reveal">No es solo un envase</p>
+      <h2 class="manifiesto-headline reveal">
+        Es la <em>experiencia</em><br>que dejas.
+      </h2>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <span class="pillar-label">Llama la atención</span>
+          <p class="pillar-desc">Diseño que destaca y genera curiosidad desde el primer momento.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <span class="pillar-label">Crea conexión</span>
+          <p class="pillar-desc">Cada detalle comunica tu esencia y construye identidad.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="pillar-label">Genera emoción</span>
+          <p class="pillar-desc">Lo que emociona, se recuerda. Tu mensaje, siempre presente.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="pillar-label">Deja huella</span>
+          <p class="pillar-desc">Tu marca, tu mensaje, siempre presentes mucho después del evento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA TI -->
+  <section class="para-ti" id="para-ti">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow reveal">Cada momento, tiene su tÚ</p>
+        <h2 class="section-title reveal">¿Para quién <em>lo creamos</em>?</h2>
+      </div>
+      <div class="para-ti-grid">
+        <div class="uso-card reveal">
+          <div class="uso-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h3 class="uso-title">Para ti</h3>
+            <p class="uso-desc">Porque te mereces algo único. Un regalo, un antojo, o simplemente porque sí. Tu envase, tus reglas.</p>
+          </div>
+        </div>
+        <div class="uso-card reveal">
+          <div class="uso-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3 class="uso-title">Reunión</h3>
+            <p class="uso-desc">Haz que cada momento sea inolvidable. Bodas, cumpleaños, graduaciones, baby showers: transforma la ocasión.</p>
+          </div>
+        </div>
+        <div class="uso-card reveal">
+          <div class="uso-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h3 class="uso-title">Para tu marca</h3>
+            <p class="uso-desc">Destaca, conecta y quédate en la mente de todos. Tu branding dentro de un envase que la gente quiere fotografiar.</p>
+          </div>
+        </div>
+        <div class="uso-card reveal">
+          <div class="uso-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3 class="uso-title">Para consentir a los tuyos</h3>
+            <p class="uso-desc">Detalles que demuestran lo mucho que importan. Un gesto memorable que llega mucho más lejos que un regalo ordinario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZES -->
+  <section class="sizes" id="tamanios">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow reveal">Para todos los tuyos</p>
+        <h2 class="section-title reveal">Para cada <em>ocasión</em></h2>
+      </div>
+      <div class="sizes-grid">
+        <!-- CHICO -->
+        <div class="size-card reveal">
+          <div class="size-visual" style="height:90px;">
+            <svg viewBox="0 0 80 100" width="55" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="rgba(200,190,170,0.5)"/><stop offset="0.4" stop-color="rgba(255,255,255,0.9)"/><stop offset="1" stop-color="rgba(200,190,170,0.5)"/></linearGradient></defs>
+              <ellipse cx="40" cy="10" rx="32" ry="6" fill="#C0BAB0"/>
+              <rect x="8" y="10" width="64" height="80" rx="6" fill="url(#g1)" stroke="rgba(180,170,150,0.4)" stroke-width="1"/>
+              <text x="40" y="58" font-family="Cormorant Garamond,serif" font-size="9" font-weight="600" fill="#1A1A18" text-anchor="middle" opacity="0.5">tÚ</text>
+            </svg>
+          </div>
+          <div class="size-name">Chico</div>
+          <div class="size-vol">Tamaño perfecto para detalles</div>
+          <div class="size-label">Apertura total o parcial</div>
+        </div>
+        <!-- MEDIANO -->
+        <div class="size-card featured reveal">
+          <div class="size-popular">Más popular</div>
+          <div class="size-visual" style="height:90px;">
+            <svg viewBox="0 0 80 130" width="55" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="40" cy="10" rx="32" ry="6" fill="rgba(240,230,211,0.5)"/>
+              <rect x="8" y="10" width="64" height="110" rx="6" fill="rgba(240,230,211,0.15)" stroke="rgba(240,230,211,0.3)" stroke-width="1"/>
+              <text x="40" y="72" font-family="Cormorant Garamond,serif" font-size="9" font-weight="600" fill="rgba(240,230,211,0.7)" text-anchor="middle">tÚ</text>
+            </svg>
+          </div>
+          <div class="size-name">Mediano</div>
+          <div class="size-vol">Ideal para bebidas y snacks</div>
+          <div class="size-label">El preferido de todos</div>
+        </div>
+        <!-- GRANDE -->
+        <div class="size-card reveal">
+          <div class="size-visual" style="height:90px;">
+            <svg viewBox="0 0 80 160" width="45" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="rgba(200,190,170,0.5)"/><stop offset="0.4" stop-color="rgba(255,255,255,0.9)"/><stop offset="1" stop-color="rgba(200,190,170,0.5)"/></linearGradient></defs>
+              <ellipse cx="40" cy="10" rx="32" ry="6" fill="#C0BAB0"/>
+              <rect x="8" y="10" width="64" height="140" rx="6" fill="url(#g3)" stroke="rgba(180,170,150,0.4)" stroke-width="1"/>
+              <text x="40" y="90" font-family="Cormorant Garamond,serif" font-size="9" font-weight="600" fill="#1A1A18" text-anchor="middle" opacity="0.5">tÚ</text>
+            </svg>
+          </div>
+          <div class="size-name">Grande</div>
+          <div class="size-vol">Máximo impacto visual</div>
+          <div class="size-label">El que todos recuerdan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUE PODEMOS CREAR -->
+  <section class="crear">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow reveal">Contenido sin límites</p>
+        <h2 class="section-title reveal">¿Qué podemos <em>crear</em>?</h2>
+      </div>
+      <div class="crear-grid">
+        <div class="crear-card reveal">
+          <span class="crear-emoji">☕</span>
+          <div class="crear-name">Café frío & slush</div>
+          <p class="crear-desc">Bebidas refrescantes que se ven increíbles y saben mejor en tÚ.</p>
+        </div>
+        <div class="crear-card reveal">
+          <span class="crear-emoji">🍬</span>
+          <div class="crear-name">Experiencias temáticas</div>
+          <p class="crear-desc">Dulces, snacks y sorpresas que hacen el momento especial.</p>
+        </div>
+        <div class="crear-card reveal">
+          <span class="crear-emoji">🏢</span>
+          <div class="crear-name">Branding corporativo</div>
+          <p class="crear-desc">Tu logo, paleta y mensaje en un objeto que nadie bota y todos fotografían.</p>
+        </div>
+        <div class="crear-card reveal">
+          <span class="crear-emoji">✨</span>
+          <div class="crear-name">Ediciones especiales</div>
+          <p class="crear-desc">Campañas, lanzamientos y eventos con envases que son la campaña.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPRESAS -->
+  <section class="empresas" id="empresas">
+    <div class="empresas-inner container">
+      <div class="empresas-left">
+        <p class="section-eyebrow reveal">Solución B2B</p>
+        <h2 class="section-title reveal" style="color:var(--cream);">
+          Tu marca dentro de una <em>experiencia</em>.
+        </h2>
+        <p class="empresas-desc reveal">
+          Diseñamos envases que refuerzan tu identidad, generan conversación y crean recuerdos positivos alrededor de tu marca. Ideal para activaciones, eventos corporativos, regalos a clientes internos y externos.
+        </p>
+        <div class="empresas-actions reveal">
+          <a href="https://wa.me/5215566216008?text=Hola%2C%20me%20interesa%20cotizar%20para%20mi%20empresa" target="_blank" class="btn btn-wa">Cotizar para mi empresa</a>
+        </div>
+      </div>
+      <div class="empresas-right reveal">
+        <div class="empresa-item">
+          <div class="empresa-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="empresa-item-name">Clientes internos</div>
+          <div class="empresa-item-desc">Regala experiencias que hacen sentir especiales a tu equipo.</div>
+        </div>
+        <div class="empresa-item">
+          <div class="empresa-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="empresa-item-name">Clientes externos</div>
+          <div class="empresa-item-desc">Fideliza y sorprende a tus clientes con algo que recordarán.</div>
+        </div>
+        <div class="empresa-item">
+          <div class="empresa-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="empresa-item-name">Eventos & reuniones</div>
+          <div class="empresa-item-desc">El detalle que convierte tu evento en una experiencia memorable.</div>
+        </div>
+        <div class="empresa-item">
+          <div class="empresa-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="empresa-item-name">Activaciones de marca</div>
+          <div class="empresa-item-desc">Genera contenido orgánico y viralidad con un objeto que pide ser fotografiado.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="proceso" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow reveal">Simple & rápido</p>
+        <h2 class="section-title reveal">Calidad premium, <em>proceso sencillo</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Contáctanos</h3>
+          <p class="step-desc">Cuéntanos tu idea por WhatsApp. Tamaño, contenido, ocasión. Nosotros nos adaptamos a ti.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Diseñamos juntos</h3>
+          <p class="step-desc">Te presentamos propuestas de diseño personalizadas basadas en tu visión y marca.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3 class="step-title">Aprobamos</h3>
+          <p class="step-desc">Revisas y apruebas tu diseño. Tú decides hasta el último detalle.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h3 class="step-title">Entrega confiable</h3>
+          <p class="step-desc">Producción de calidad premium con entrega puntual. Listo para impresionar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="container">
+      <h2 class="contacto-headline reveal">
+        Tú imaginas,<br>nosotros lo hacemos <em>realidad</em>.
+      </h2>
+      <p class="contacto-sub reveal">
+        Conversemos y hagamos algo único dentro de un envase. Proceso sencillo, entrega confiable, resultado memorable.
+      </p>
+      <div class="contacto-actions reveal">
+        <a href="https://wa.me/5215566216008?text=Hola%2C%20quiero%20cotizar%20un%20tÚ%20personalizado" target="_blank" class="btn btn-wa">
+          <svg style="width:18px;height:18px;fill:white;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar WhatsApp
+        </a>
+        <a href="tel:5215566216008" class="btn btn-secondary">📞 55 66 21 60 08</a>
+      </div>
+      <div class="contacto-info reveal">
+        <div class="info-item">
+          <strong>Horario de atención</strong>
+          Lunes a Viernes: 9:00 – 17:00 hrs
+        </div>
+        <div class="info-item">
+          <strong>Fines de semana</strong>
+          Agenda tu cita con anticipación
+        </div>
+        <div class="info-item">
+          <strong>Proceso</strong>
+          Calidad premium · Entrega confiable
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">t<span>Ú</span></div>
+    <p class="footer-tagline">Experiencias que se guardan</p>
+    <hr/>
+    <p class="footer-copy">© 2025 tÚ · Envases personalizados de vidrio · Material 100% reciclable</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="wa-float" href="https://wa.me/5215566216008?text=Hola%2C%20quiero%20información%20sobre%20los%20envases%20tÚ" target="_blank" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // NAV scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile nav
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          // stagger siblings
+          const siblings = Array.from(e.target.parentElement.querySelectorAll('.reveal'));
+          const idx = siblings.indexOf(e.target);
+          setTimeout(() => e.target.classList.add('visible'), idx * 80);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
